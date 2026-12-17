@@ -83,13 +83,18 @@ india-builds-atlas-cmm/
 │       └── desktopTest/
 │           ├── AtlasDataTest.kt       asserts the bundled data parses to the expected counts
 │           └── RenderTest.kt          renders the app offscreen to build/home.png
+├── scripts/
+│   ├── make_ipa.sh                    archive + export an .ipa (macOS only)
+│   └── ExportOptions.plist            export method: development / ad-hoc / app-store-connect
 └── iosApp/
     ├── Configuration/Config.xcconfig  TEAM_ID, BUNDLE_ID, APP_NAME
     ├── iosApp/
     │   ├── iOSApp.swift               @main SwiftUI app
     │   ├── ContentView.swift          wraps MainViewController in a UIViewControllerRepresentable
     │   └── Info.plist
-    └── iosApp.xcodeproj/project.pbxproj   Xcode project; runs Gradle to build the Kotlin framework
+    └── iosApp.xcodeproj/
+        ├── project.pbxproj             Xcode project; runs Gradle to build the Kotlin framework
+        └── xcshareddata/xcschemes/iosApp.xcscheme   shared scheme (needed by xcodebuild)
 ```
 
 ---
@@ -144,7 +149,17 @@ downloads; later builds are incremental.
 xcodebuild -project iosApp/iosApp.xcodeproj -scheme iosApp -sdk iphonesimulator -configuration Debug build
 ```
 
-**Producing an installable `.ipa`** (this is the iOS equivalent of the APK):
+**Producing an installable `.ipa`** — this is the iOS equivalent of the APK, and there is a script for
+it. Put your Apple Team ID in `iosApp/Configuration/Config.xcconfig` (`TEAM_ID=XXXXXXXXXX`), then on
+your Mac:
+
+```bash
+./scripts/make_ipa.sh                    # development export, installs on registered devices
+METHOD=ad-hoc ./scripts/make_ipa.sh      # ad-hoc
+METHOD=app-store-connect ./scripts/make_ipa.sh
+```
+
+It archives the project and exports `build/ipa/*.ipa`. Manually, the same steps are:
 
 - *Xcode 15+:* **Product → Archive**, then in the Organizer choose **Distribute App → Ad Hoc** or
   **Development** → Export. That writes an `.ipa`.
