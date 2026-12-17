@@ -34,6 +34,21 @@ desktop only — see §7 for how to add an Android target so one codebase produc
 
 ---
 
+## Two iOS implementations in this repository
+
+This repo now holds two ways to get the app onto an iPhone:
+
+| Folder | What it is | Status |
+|---|---|---|
+| **`/` (root)** — `composeApp/`, `iosApp/` | Compose Multiplatform: the Android app's Kotlin/Compose UI compiled for iOS. One codebase with Android. | Shared code compiles for desktop; iOS never built here (no Xcode) |
+| **`swiftui/`** | A native **SwiftUI** rebuild, screen for screen, no Kotlin. | Written but never compiled — no Swift toolchain on the build machine |
+
+`apk/android/IndiaBuildsAtlas-v5-debug-1.0.apk` is the Android build. **There is no "iOS APK"** — iOS
+apps are `.ipa` files that must be built and signed with Xcode on macOS; see §3 below and
+`swiftui/README.md`.
+
+---
+
 ## 1. Repository layout
 
 ```
