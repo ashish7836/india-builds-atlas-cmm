@@ -12,33 +12,39 @@ premium look as the Android app.
 
 ---
 
-## ⚠️ About the binaries — read this first
+## Which repository holds what
+
+| Repository | Contents |
+|---|---|
+| **`india-builds-atlas-cmm`** ← this one | The **Compose Multiplatform** project: shared Kotlin/Compose UI (`composeApp/`), iOS target, desktop preview and tests, Xcode project (`iosApp/`), Gradle wrapper, `.ipa` build script, and the Android APK in `apk/android/` |
+| [`india-builds-atlas-swift-ios`](https://github.com/ashish7836/india-builds-atlas-swift-ios) | The **native SwiftUI** app — Swift only, no Kotlin |
+| [`india-builds-claude-android`](https://github.com/ashish7836/india-builds-claude-android) | The **Android** app (Jetpack Compose) that `apk/android/` here was built from |
+
+All SwiftUI code lives in `india-builds-atlas-swift-ios`. This repository is Kotlin, plus the 29-line
+Swift bootstrap that every Compose Multiplatform iOS app needs to launch —
+`iosApp/iosApp/iOSApp.swift` and `iosApp/iosApp/ContentView.swift`. They are the entry point for the
+Kotlin UI, not a SwiftUI implementation of the app.
+
+---
+
+## ⚠️ About the binaries
 
 | Platform | File format | In this repo? |
 |---|---|---|
 | **Android** | `.apk` | ✅ `apk/android/IndiaBuildsAtlas-v5-debug-1.0.apk` |
 | **iOS** | `.ipa` — **there is no such thing as an "iOS APK"** | ❌ cannot be produced here |
 
-**An APK is an Android package; iOS never uses it.** iPhone apps ship as an `.ipa`, which is a signed
-bundle built by Xcode with the iOS SDK on macOS. It cannot be cross-compiled from Linux — Kotlin/Native
-itself refuses to build Apple targets on a non-Apple host (Gradle reports: *"The following Kotlin/Native
+**An APK is an Android package; iOS never uses it.** iPhone apps ship as an `.ipa`, a signed bundle
+built by Xcode with the iOS SDK on macOS. It cannot be cross-compiled from Linux — Kotlin/Native itself
+refuses to build Apple targets on a non-Apple host (Gradle reports: *"The following Kotlin/Native
 targets cannot be built on this machine and are disabled"*), and signing needs an Apple developer
 certificate and provisioning profile tied to your account.
 
 So this repository ships the **iOS source project**, which you build into an `.ipa` on a Mac (§3).
-Everything needed is here.
 
-Also note: the Android APK in `apk/android/` was built from the **separate Android project**
-(`ashish7836/india-builds-claude-android`), not from this module. This module currently targets iOS and
-desktop only — see §7 for how to add an Android target so one codebase produces both apps.
-
----
-
-`apk/android/IndiaBuildsAtlas-v5-debug-1.0.apk` is the Android build. **There is no "iOS APK"** — iOS
-apps are `.ipa` files that must be built and signed with Xcode on macOS; see §3 below.
-
-The native SwiftUI version of this app lives in its own repository:
-[`india-builds-atlas-swift-ios`](https://github.com/ashish7836/india-builds-atlas-swift-ios).
+The Android APK in `apk/android/` was built from the separate Android project
+(`india-builds-claude-android`), not from this module. This module targets iOS and desktop only —
+§7 shows how to add an Android target so one codebase produces both apps.
 
 ---
 
