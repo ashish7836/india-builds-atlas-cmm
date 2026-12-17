@@ -1,0 +1,17 @@
+# Gradle
+.gradle/
+build/
+local.properties
+
+# Kotlin
+.kotlin/
+
+# Xcode
+xcuserdata/
+*.xcuserstate
+DerivedData/
+.idea/
+.DS_Store
+
+# Kotlin/Native
+*.klib
